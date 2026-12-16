@@ -1,17 +1,91 @@
+"use client";
+import { useState } from "react";
+
+
+function Login() {
+  
+
+
+  const [email, SetEmail] = useState("")
+  const [senha, SetSenha] = useState("")
+
+ 
+
+  return(
+
+
+    <div className="bg-gray-200 grid justify-center h-200">
+
+      <div className="grid justify-center mt-10 bg-white rounded-xl w-64 h-74">
+      <h1 className="grid justify-center text-4xl text-blue-700 mt-2">Login</h1>
+
+      <p className="mb-2 p-2 ">E-mail</p>
+
+      <input className="mb-2 p-2 text-gray border-gray-300 border-1 rounded-full"
+        type="email"
+        value={email}
+        onChange={(e) => SetEmail (e.target.value)}
+        placeholder="Digite Seu email"
+        />
+
+      <p className="mb-2 p-2">Senha</p>
+
+      <input className="mb-2 p-2 text-gray border-gray-300 border-1 rounded-full"
+        type="password"
+        value={senha}
+        onChange={(e) => SetSenha (e.target.value)}
+        placeholder="Digite sua senha"
+        />
+
+
+      <p className="mt-2">Email Digitado: {email} </p>
+
+      </div>
+    </div>
+
+  );
+
+}
+
+
 function Produto(props: {nome: string, preco: number}) {
+
+  function Mensagem() {
+  alert("Voce selecionou " + props.nome)
+}
+
+  const [quantidade, Setquantidade] = useState(0);
+
   return(
     <div className=" bg-white rounded-xl p-2 ">
       
       <p className="text-xl py-5 ml-2">{props.nome}</p>
 
       <p className="text-purple-500 ml-2">R$ {props.preco}</p>
+
+      <p className="py-5 ml-2">Quantidade {quantidade}</p>
+
+      <p className="py-5 ml-2">Valor Total: R${quantidade * props.preco}</p>
       
-      <button className="bg-green-700 text-white px-4 py-2 mt-4 hover:bg-green-900 rounded-full">
-        Comprar</button>
+      <div className ="grid gap-4 grid-cols-3">
+
+      <button className="bg-green-700 text-white px-4 py-2 mt-4 hover:bg-green-900 rounded-full" onClick={() => Setquantidade(quantidade + 1)}>Comprar</button>
+
+      <button className="bg-red-700 text-white px-4 py-2 mt-4 hover:bg-red-900 rounded-full" onClick={() => {
+        if (quantidade> 0) {
+        Setquantidade(quantidade - 1);
+      }
+      }}>Remover</button>
+
+      <button className="bg-gray-700 text-white px-4 py-2 mt-4 hover:bg-gray-900 rounded-full" onClick={() => Setquantidade(0)}>Resetar</button>
+
+      </div>
+
 
         </div>
   );
 }
+
 
 
 export default function Home() {
@@ -61,6 +135,8 @@ export default function Home() {
     
     </div>
   
+      <Login/>
+
   </div>
   );
 }
